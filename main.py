@@ -16,6 +16,10 @@ laugh lands on the last beat: the human never blames the human.
 
 import os
 
+# The gate: 1-180 characters, one line, at most 25 words.
+CHAR_LIMIT = 180
+WORD_LIMIT = 25
+
 ENTRY = (
     "WARNING: Contents will ignore all advice, repeat the same "
     "mistake, and blame the instructions."
@@ -24,9 +28,9 @@ ENTRY = (
 
 def main() -> None:
     # The gate requires 1-180 characters of non-whitespace UTF-8 text.
-    assert 1 <= len(ENTRY) <= 180 and ENTRY.strip(), "entry violates the gate"
+    assert 1 <= len(ENTRY) <= CHAR_LIMIT and ENTRY.strip(), "entry violates the gate"
     assert "\n" not in ENTRY, "entry must be a single line"
-    assert len(ENTRY.split()) <= 25, "entry exceeds 25 words"
+    assert len(ENTRY.split()) <= WORD_LIMIT, "entry exceeds 25 words"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
